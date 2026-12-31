@@ -3,7 +3,6 @@ import { FolderKanban, LogOut, UserRound } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 import { useAuth } from '../../hooks/useAuth'
-import { EmailVerificationBanner } from '../EmailVerificationBanner'
 import { Logo } from '../Logo'
 
 const NAV = [
@@ -66,8 +65,6 @@ export function AppLayout() {
           </div>
         </div>
       </header>
-
-      <EmailVerificationBanner />
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <Outlet />

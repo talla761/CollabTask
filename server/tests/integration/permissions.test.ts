@@ -59,12 +59,11 @@ describe("accès aux routes protégées", () => {
         expect((await api().get("/api/projects")).status).toBe(401);
     });
 
-    it("403 EMAIL_NOT_VERIFIED si l'email n'est pas vérifié", async () => {
+    it("autorise temporairement les projets sans email vérifié", async () => {
         const unverified = await createUserWithToken({ verified: false });
         const res = await api().get("/api/projects").set(bearer(unverified.token));
 
-        expect(res.status).toBe(403);
-        expect(res.body.error.code).toBe("EMAIL_NOT_VERIFIED");
+        expect(res.status).toBe(200);
     });
 
     it("le créateur d'un projet en devient OWNER", async () => {
