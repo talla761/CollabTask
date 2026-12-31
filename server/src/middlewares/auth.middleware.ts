@@ -3,6 +3,7 @@ import type { RequestHandler } from "express";
 import prisma from "../../app/lib/prisma.ts";
 import { AppError } from "../utils/AppError.ts";
 import { issuedAtMs, verifyAccessToken, type UserRole } from "../utils/jwt.ts";
+import { env } from "../config/env.ts";
 
 /**
  * Vérifie l'access token envoyé dans l'en-tête Authorization: Bearer <token>
@@ -62,6 +63,10 @@ export const requireRole =
  * Exige un email vérifié. À placer après authenticate.
  */
 export const requireVerifiedEmail: RequestHandler = (req, _res, next) => {
+    if (env.EMAIL_VERIFICATION_REQUIRED !== "true") {
+        next();
+        return;
+    }
     if (!req.user?.emailVerified) {
         throw new AppError(403, "EMAIL_NOT_VERIFIED", "Veuillez vérifier votre adresse email");
     }

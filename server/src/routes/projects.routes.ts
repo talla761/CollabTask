@@ -14,7 +14,7 @@ import {
 } from "../validators/project.schemas.ts";
 
 // Routes des projets, montées sur /api/projects
-// Ordre des contrôles : authentification → email vérifié → permission → validation du body
+// Ordre des contrôles : authentification → vérification optionnelle de l'email → permission → validation du body
 // (un non-membre reçoit 404 avant même que son body ne soit examiné)
 const router = Router();
 

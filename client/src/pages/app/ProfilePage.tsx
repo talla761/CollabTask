@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { BadgeCheck, MailWarning, MonitorSmartphone } from 'lucide-react'
+import { BadgeCheck, MonitorSmartphone } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 import { Alert } from '../../components/ui/Alert'
@@ -33,9 +33,7 @@ export function ProfilePage() {
                 {user.email}
                 {user.emailVerifiedAt ? (
                   <BadgeCheck className="size-4 text-success-600" aria-label="Email vérifié" />
-                ) : (
-                  <MailWarning className="size-4 text-accent-600" aria-label="Email non vérifié" />
-                )}
+                ) : null}
               </span>
             }
           />

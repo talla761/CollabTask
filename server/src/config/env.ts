@@ -37,6 +37,8 @@ const envSchema = z.object({
     REFRESH_COOKIE_SAMESITE: optional(z.enum(["strict", "lax", "none"]).default("strict")),
     // Coût de bcrypt (12 en production, peut être abaissé dans les tests)
     BCRYPT_SALT_ROUNDS: optional(z.coerce.number().int().min(4).max(15).default(12)),
+    // Désactivable temporairement pendant le développement ou les premières mises en production
+    EMAIL_VERIFICATION_REQUIRED: optional(z.enum(["true", "false"]).default("false")),
     // Liste des URLs du front autorisées par CORS, séparées par des virgules
     FRONTEND_URLS: optional(
         z

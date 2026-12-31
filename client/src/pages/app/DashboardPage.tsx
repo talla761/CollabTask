@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { CheckSquare, FolderPlus, MailWarning, Users } from 'lucide-react'
+import { CheckSquare, FolderPlus, Users } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 import { Alert } from '../../components/ui/Alert'
@@ -16,7 +16,6 @@ import type { ProjectListItem } from '../../types/api'
 export function DashboardPage() {
   useDocumentTitle('Mes projets')
   const { user } = useAuth()
-  const verified = Boolean(user?.emailVerifiedAt)
 
   return (
     <div>
@@ -30,16 +29,7 @@ export function DashboardPage() {
       </div>
 
       <div className="mt-8">
-        {verified ? (
-          <ProjectList />
-        ) : (
-          // Les projets exigent un email vérifié : inutile d'appeler l'API avant
-          <EmptyState
-            icon={<MailWarning className="size-6 text-accent-600" />}
-            title="Confirmez votre adresse email"
-            text="Vos projets seront accessibles dès que vous aurez cliqué sur le lien reçu par email."
-          />
-        )}
+        <ProjectList />
       </div>
     </div>
   )
